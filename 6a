@@ -1,0 +1,74 @@
+module jk_ff (
+    input clk,
+    input j,
+    input k,
+    output reg q,
+    output qbar
+);
+
+assign qbar = ~q;
+
+always @(posedge clk)
+begin
+    case ({j,k})
+        2'b00: q <= q;    // Hold
+        2'b01: q <= 1'b0; // Reset
+        2'b10: q <= 1'b1; // Set
+        2'b11: q <= ~q;   // Toggle
+    endcase
+end
+
+endmodule
+
+
+
+
+
+
+
+module jk_tb;
+
+reg clk, j, k;
+wire q, qbar;
+
+jk_ff uut (
+    .clk(clk),
+    .j(j),
+    .k(k),
+    .q(q),
+    .qbar(qbar)
+);
+
+// Clock generation
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+// Test inputs
+initial begin
+    $dumpfile("jk_ff.vcd");
+    $dumpvars(0, jk_tb);
+
+    $monitor("Time=%0t clk=%b j=%b k=%b q=%b qbar=%b",
+              $time, clk, j, k, q, qbar);
+
+    j=0; k=0;
+    #10;
+
+    j=1; k=0;
+    #10;
+
+    j=0; k=0;
+    #10;
+
+    j=0; k=1;
+    #10;
+
+    j=1; k=1;
+    #20;
+
+    $finish;
+end
+
+endmodule
