@@ -1,0 +1,70 @@
+
+module d_ff (
+    input clk,
+    input d,
+    output reg q,
+    output qbar
+);
+
+assign qbar = ~q;
+
+always @(posedge clk)
+begin
+module d_tb;
+reg clk, d;
+wire q, qbar;
+
+d_ff uut (
+    .clk(clk),
+    .d(d),
+    .q(q),
+    .qbar(qbar)
+);
+
+// Clock generation
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+// Test inputs
+initial begin
+    $dumpfile("d_ff.vcd");
+    $dumpvars(0, d_tb);
+
+    $monitor("Time=%0t clk=%b d=%b q=%b qbar=%b",
+             $time, clk, d, q, qbar);
+
+    $display("Ankitha HR:1BI25CS026");
+
+    d=0;
+    #10;
+
+    d=1;
+    #10;
+
+    d=0;
+    #10;
+
+    d=1;
+    #10;
+
+    d=0;
+    #10;
+
+    $finish;
+end
+endmodule
+
+    q <= d;
+end
+
+endmodule
+
+
+
+
+
+
+
+
