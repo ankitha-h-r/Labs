@@ -1,0 +1,41 @@
+module experiment1(input A, B, C, D, output F);
+assign F = (~B & ~D) | (B & D);
+endmodule
+
+
+TESTBENCHES
+
+module tb_experiment1;
+reg A, B, C, D;
+wire F;
+
+experiment1 uut(
+    .A(A),
+    .B(B),
+    .C(C),
+    .D(D),
+    .F(F)
+);
+
+initial begin
+    $dumpfile("experiment1.vcd");
+    $dumpvars(0, tb_experiment1);
+    $display("Name: Ankitha HR  USN: 1BI25CS026  ");
+    $display("A B C D | F");
+    $monitor("%b %b %b %b | %b", A, B, C, D, F);
+
+    {A,B,C,D} = 4'b0000; #10;
+    {A,B,C,D} = 4'b0001; #10;
+    {A,B,C,D} = 4'b0010; #10;
+    {A,B,C,D} = 4'b0011; #10;
+    {A,B,C,D} = 4'b0100; #10;
+    {A,B,C,D} = 4'b0101; #10;
+    {A,B,C,D} = 4'b0110; #10;
+    {A,B,C,D} = 4'b0111; #10;
+    {A,B,C,D} = 4'b1000; #10;
+    {A,B,C,D} = 4'b1001; #10;
+    {A,B,C,D} = 4'b1010; #10;
+    {A,B,C,D} = 4'b1011; #10;
+    $finish;
+end
+endmodule
