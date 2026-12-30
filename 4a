@@ -1,0 +1,48 @@
+module demux_1to2(
+    input din,
+    input sel,
+    output reg y0,
+    output reg y1
+);
+
+always @(*) begin
+    y0 = 0;
+    y1 = 0;
+
+    if (sel == 0)
+        y0 = din;
+    else
+        y1 = din;
+end
+
+endmodule
+
+
+
+
+
+
+module tb_demux_1to2;
+
+reg din, sel;
+wire y0, y1;
+
+demux_1to2 uut(din, sel, y0, y1);
+
+initial begin
+    $dumpfile("demux_1to2.vcd");
+    $dumpvars(0, tb_demux_1to2);
+
+    $display("Name: MAYA B S USN:1BI25CS");
+
+    $monitor("din=%b sel=%b y0=%b y1=%b", din, sel, y0, y1);
+
+    din=0; sel=0; #10;
+    din=1; sel=0; #10;
+    din=0; sel=1; #10;
+    din=1; sel=1; #10;
+
+    $finish;
+end
+
+endmodule
