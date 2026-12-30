@@ -1,0 +1,72 @@
+module t_ff (
+    input clk,
+    input t,
+    input rst,
+    output reg q
+);
+
+always @(posedge clk or posedge rst)
+begin
+    if(rst)
+        q <= 1'b0;
+    else if (t == 1'b1)
+        q <= ~q;  // Toggle
+    else
+        q <= q;   // Hold
+end
+
+endmodule
+
+
+
+
+
+
+module t_tb;
+
+reg clk, t, rst;
+wire q;
+
+t_ff uut (
+    .clk(clk),
+    .rst(rst),
+    .t(t),
+    .q(q)
+);
+
+// Clock generation
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+// Input stimulus
+initial begin
+    $dumpfile("t_ff.vcd");
+    $dumpvars(0, t_tb);
+
+    rst=1;
+    t=0;
+    #10;
+
+    t=1;
+    #20;
+
+    t=0;
+    #10;
+
+    t=1;
+    #20;
+
+    t=0;
+    #10;
+
+    $finish;
+end
+
+initial begin
+    $monitor("Time=%0t clk=%b rst=%b t=%b q=%b",
+              $time, clk, rst, t, q);
+end
+
+endmodule
