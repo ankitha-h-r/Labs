@@ -1,0 +1,96 @@
+module full_adder(input A, B, Cin, output Sum, Cout);
+assign Sum = A ^ B ^ Cin;
+assign Cout = (A & B) | (B & Cin) | (A & Cin);
+endmodule
+
+module experiment2(
+input [3:0] A,
+input [3:0] B,
+input M,
+output [3:0] S,
+output Cout
+);
+
+wire [3:0] BX;
+wire C1, C2, C3;
+
+// XOR gates for addition/subtraction selection
+assign BX = B ^ {4{M}};
+
+// Four full adders
+
+full_adder FA0(A[0], BX[0], M, S[0], C1);
+
+full_adder FA1(A[1], BX[1], C1, S[1], C2);
+
+full_adder FA2(A[2], BX[2], C2, S[2], C3);
+
+full_adder FA3(A[3], BX[3], C3, S[3], Cout);
+
+endmodule
+
+
+
+TESTBENCHES
+
+
+module tb_experiment2;
+
+reg [3:0] A, B;
+reg M;
+wire [3:0] S;
+wire Cout;
+
+experiment2 uut(
+.A(A),
+.B(B),
+.M(M),
+.S(S),
+.Cout(Cout)
+);
+
+initial begin
+$dumpfile("experiment2.vcd");
+$dumpvars(0, tb_experiment2);
+
+$display("A  B  M | Result Cout");
+
+// Addition: 3 + 2 = 5
+A = 4'b0011;
+B = 4'b0010;
+M = 0;
+#10;
+$display("%b %b  %b | %b  %b", A, B, M, S, Cout);
+
+// Addition: 5 + 3 = 8
+A = 4'b0101;
+B = 4'b0011;
+M = 0;
+#10;
+$display("%b %b  %b | %b  %b", A, B, M, S, Cout);
+
+// Subtraction: 6 - 2 = 4
+A = 4'b0110;
+B = 4'b0010;
+M = 1;
+#10;
+$display("%b %b  %b | %b  %b", A, B, M, S, Cout);
+
+// Subtraction: 8 - 3 = 5
+A = 4'b1000;
+B = 4'b0011;
+M = 1;
+#10;
+$display("%b %b  %b | %b  %b", A, B, M, S, Cout);
+
+// Addition: 15 + 1 = 16
+A = 4'b1111;
+B = 4'b0001;
+M = 0;
+#10;
+$display("%b %b  %b | %b  %b", A, B, M, S, Cout);
+
+$finish;
+end
+
+endmodule
